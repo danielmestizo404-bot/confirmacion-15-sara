@@ -1,0 +1,136 @@
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #ffffff, #fff5f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.hero-card {
+    width: 500px;
+    background: #ffffff;
+    border-radius: 25px;
+    padding: 45px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    border-top: 8px solid #D62828;
+    transition: 0.3s ease;
+}
+
+.hero-card:hover {
+    transform: translateY(-5px);
+}
+
+.hero-image {
+    width: 220px;
+    height: 220px;
+    display: block;
+    margin: 0 auto 25px auto;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 6px solid #D62828;
+    box-shadow: 0 8px 20px rgba(214, 40, 40, 0.25);
+}
+
+.hero-subtitle {
+    color: #C9A227;
+    letter-spacing: 4px;
+    font-size: 18px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    color: #D62828;
+    font-size: 60px;
+    margin-bottom: 20px;
+    font-family: Georgia, serif;
+}
+
+.hero-message {
+    color: #555;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* =====================
+   CUENTA REGRESIVA
+===================== */
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 35px 0;
+}
+
+.time-box {
+    background: #ffffff;
+    border: 2px solid #D62828;
+    border-radius: 12px;
+    padding: 15px 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.time-box h3 {
+    color: #D62828;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.time-box span {
+    color: #666;
+    font-size: 14px;
+}
+
+/* =====================
+   BOTÓN
+===================== */
+
+.hero-button {
+    margin-top: 35px;
+    width: 100%;
+    background: #D62828;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+    background: #B71C1C;
+    transform: scale(1.03);
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+
+@media (max-width: 768px) {
+
+    .hero-card {
+        width: 95%;
+        padding: 30px;
+    }
+
+    .hero-title {
+        font-size: 45px;
+    }
+
+    .hero-image {
+        width: 180px;
+        height: 180px;
+    }
+
+    .countdown {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

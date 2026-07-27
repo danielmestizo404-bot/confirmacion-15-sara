@@ -1,0 +1,165 @@
+.confirmation-section {
+  padding: 90px 20px;
+  background: linear-gradient(135deg, #fff5f5, #ffffff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.confirmation-card {
+  background: #ffffff;
+  max-width: 600px;
+  width: 100%;
+  padding: 45px;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  border-top: 8px solid #D62828;
+}
+
+.confirmation-card h2 {
+  color: #D62828;
+  font-size: 38px;
+  text-align: center;
+  margin-bottom: 15px;
+  font-family: Georgia, serif;
+}
+
+.confirmation-subtitle {
+  text-align: center;
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 35px;
+  line-height: 1.6;
+}
+
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.form-group label {
+  color: #333;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.form-group input[type="text"],
+.form-group select,
+.form-group textarea {
+  padding: 14px 18px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  outline: none;
+  font-family: inherit;
+}
+
+.form-group input[type="text"]:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #D62828;
+  box-shadow: 0 0 0 4px rgba(214, 40, 40, 0.15);
+}
+
+.radio-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 5px;
+}
+
+.radio-option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.radio-option:has(input:checked) {
+  border-color: #D62828;
+  background: #fff0f0;
+  color: #D62828;
+}
+
+.radio-option input {
+  accent-color: #D62828;
+}
+
+.submit-btn {
+  margin-top: 15px;
+  background: #D62828;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  background: #B71C1C;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(214, 40, 40, 0.25);
+}
+
+.success-message {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.success-message h3 {
+  color: #D62828;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.success-message p {
+  color: #555;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+.reset-btn {
+  background: transparent;
+  border: 2px solid #D62828;
+  color: #D62828;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+  background: #D62828;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .confirmation-card {
+    padding: 25px;
+  }
+
+  .radio-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
