@@ -8,6 +8,8 @@ export default function ConfirmationModal({ isOpen, onClose }) {
   const [acompanantes, setAcompanantes] = useState("Voy solo/a");
   const [mensaje, setMensaje] = useState("");
   const [cargando, setCargando] = useState(false);
+  const [mensajeExito, setMensajeExito] = useState(false);
+
 
   if (!isOpen) return null;
 
@@ -15,6 +17,7 @@ export default function ConfirmationModal({ isOpen, onClose }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setCargando(true);
+
 
     const { error } = await supabase
       .from("confirmaciones")
@@ -36,19 +39,110 @@ export default function ConfirmationModal({ isOpen, onClose }) {
     }
 
 
-    alert("¡Gracias por confirmar tu asistencia!");
+    setMensajeExito(true);
 
     setNombreCompleto("");
     setAsistencia("Sí, asistiré");
     setAcompanantes("Voy solo/a");
     setMensaje("");
 
-    if(onClose){
-      onClose();
-    }
-
     setCargando(false);
   };
+
+
+  // MENSAJE DE CONFIRMACIÓN
+  if (mensajeExito) {
+    return (
+      <div
+        style={{
+          position:"fixed",
+          top:0,
+          left:0,
+          width:"100%",
+          height:"100%",
+          background:"rgba(0,0,0,0.5)",
+          backdropFilter:"blur(4px)",
+          display:"flex",
+          justifyContent:"center",
+          alignItems:"center",
+          zIndex:2000,
+          padding:"15px"
+        }}
+      >
+
+        <div
+          style={{
+            background:"#fff",
+            width:"100%",
+            maxWidth:"380px",
+            padding:"35px 25px",
+            borderRadius:"25px",
+            textAlign:"center",
+            boxShadow:"0 15px 40px rgba(0,0,0,.25)",
+            fontFamily:"Georgia, serif"
+          }}
+        >
+
+          <div
+            style={{
+              fontSize:"55px",
+              marginBottom:"10px"
+            }}
+          >
+            💖
+          </div>
+
+
+          <h2
+            style={{
+              color:"#d9383a",
+              marginBottom:"10px"
+            }}
+          >
+            ¡Gracias por confirmar!
+          </h2>
+
+
+          <p
+            style={{
+              color:"#c29b38",
+              fontWeight:"bold",
+              lineHeight:"1.5",
+              fontSize:"14px"
+            }}
+          >
+            Tu asistencia ha sido registrada correctamente.
+            <br/>
+            Sara estará muy feliz de compartir este momento tan especial contigo.
+          </p>
+
+
+          <button
+            onClick={()=>{
+              setMensajeExito(false);
+              onClose();
+            }}
+            style={{
+              marginTop:"20px",
+              background:"#d9383a",
+              color:"#fff",
+              border:"none",
+              padding:"12px 35px",
+              borderRadius:"12px",
+              fontWeight:"bold",
+              cursor:"pointer"
+            }}
+          >
+            Cerrar
+          </button>
+
+
+        </div>
+
+      </div>
+    );
+  }
+
 
 
   return (
@@ -139,6 +233,7 @@ export default function ConfirmationModal({ isOpen, onClose }) {
             Nombre Completo *
           </label>
 
+
           <input
             required
             placeholder="Tu nombre y apellido"
@@ -172,12 +267,10 @@ export default function ConfirmationModal({ isOpen, onClose }) {
                 flex:1,
                 padding:"12px",
                 borderRadius:"10px",
-                border:
-                asistencia==="Sí, asistiré"
+                border: asistencia==="Sí, asistiré"
                 ?"2px solid #d9383a"
                 :"1px solid #ddd",
-                background:
-                asistencia==="Sí, asistiré"
+                background: asistencia==="Sí, asistiré"
                 ?"#fff5f5"
                 :"white",
                 color:"#d9383a",
@@ -196,12 +289,10 @@ export default function ConfirmationModal({ isOpen, onClose }) {
                 flex:1,
                 padding:"12px",
                 borderRadius:"10px",
-                border:
-                asistencia==="No podré asistir"
+                border: asistencia==="No podré asistir"
                 ?"2px solid #d9383a"
                 :"1px solid #ddd",
-                background:
-                asistencia==="No podré asistir"
+                background: asistencia==="No podré asistir"
                 ?"#fff5f5"
                 :"white",
                 color:"#d9383a",
@@ -229,12 +320,10 @@ export default function ConfirmationModal({ isOpen, onClose }) {
               border:"1px solid #ddd"
             }}
           >
-
             <option>Voy solo/a</option>
             <option>+1 Acompañante</option>
             <option>+2 Acompañantes</option>
             <option>+3 Acompañantes</option>
-
           </select>
 
 
@@ -273,11 +362,7 @@ export default function ConfirmationModal({ isOpen, onClose }) {
               opacity:cargando?".7":"1"
             }}
           >
-            {
-              cargando
-              ?"Enviando..."
-              :"Enviar Confirmación"
-            }
+            {cargando ? "Enviando..." : "Enviar Confirmación"}
 
           </button>
 
