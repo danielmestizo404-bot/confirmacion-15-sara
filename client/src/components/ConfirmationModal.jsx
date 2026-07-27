@@ -32,10 +32,10 @@ export default function ConfirmationModal({ isOpen, onClose }) {
 
 
       if (error) {
-        console.error(error);
-        alert("Error al guardar la confirmación");
-        return;
-      }
+  console.error("ERROR SUPABASE:", error);
+  alert(error.message);
+  return;
+}
 
 
       alert("¡Gracias por confirmar tu asistencia!");
