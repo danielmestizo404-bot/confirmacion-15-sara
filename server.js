@@ -13,10 +13,11 @@ app.use(express.json());
 
 // Conexión a MySQL en XAMPP
 const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",          // Usuario por defecto de XAMPP
-  password: "",          // Contraseña vacía por defecto
-  database: "confirmaciones" // Nombre de tu base de datos en phpMyAdmin
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  port: process.env.DB_PORT
 });
 
 db.connect((err) => {
