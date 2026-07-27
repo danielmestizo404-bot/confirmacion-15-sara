@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./Hero.css";
-import sara from "../assets/images/sara1.jpeg";
+import sara from "../assets/images/sara.jpeg";
 import Countdown from "./Countdown";
 import ConfirmationModal from "./ConfirmationModal";
 
